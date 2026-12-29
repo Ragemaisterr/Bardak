@@ -9,13 +9,11 @@
   <style>
     :root {
       --bg-dark: #060b14;
-      --panel-bg: rgba(10, 16, 28, 0.84);
-      --panel-border: rgba(245, 194, 107, 0.32);
+      --panel-bg: rgba(10, 16, 28, 0.86);
+      --panel-border: rgba(245, 194, 107, 0.35);
       --gold: #f5c26b;
       --gold-bright: #ffe3a3;
-      --amber: #ff8a1e;
       --teal: #2dd4bf;
-      --danger: #ef4444;
       --text: #f8fafc;
       --muted: #94a3b8;
       --safe-top: env(safe-area-inset-top, 0px);
@@ -102,7 +100,6 @@
       margin: 12px 0 6px;
       font-size: 32px;
       line-height: 1.1;
-      letter-spacing: -0.02em;
       background: linear-gradient(180deg, #fff5d6, #f5c26b 65%, #b8731b);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -135,11 +132,6 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .mode-btn:active {
-      transform: scale(0.97);
     }
 
     .mode-btn.primary {
@@ -147,9 +139,7 @@
       background: linear-gradient(145deg, rgba(245, 194, 107, 0.22), rgba(255, 138, 30, 0.14));
     }
 
-    .mode-icon {
-      font-size: 28px;
-    }
+    .mode-icon { font-size: 28px; }
 
     .room-box {
       text-align: left;
@@ -169,10 +159,7 @@
       margin-bottom: 6px;
     }
 
-    .room-row {
-      display: flex;
-      gap: 8px;
-    }
+    .room-row { display: flex; gap: 8px; }
 
     input[type="text"] {
       flex: 1;
@@ -185,7 +172,6 @@
       font-size: 14px;
       font-weight: 700;
       padding: 0 12px;
-      letter-spacing: 0.05em;
       user-select: text;
       -webkit-user-select: text;
     }
@@ -201,10 +187,6 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-    }
-
-    .btn:active {
-      transform: scale(0.96);
     }
 
     .btn-gold {
@@ -241,25 +223,11 @@
       border-radius: 18px;
       padding: 9px 12px;
       backdrop-filter: blur(10px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
-    .stat {
-      min-width: 56px;
-    }
-
-    .stat-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-
-    .stat-val {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--gold-bright);
-    }
+    .stat { min-width: 54px; }
+    .stat-label { font-size: 10px; text-transform: uppercase; color: var(--muted); }
+    .stat-val { font-size: 17px; font-weight: 800; color: var(--gold-bright); }
 
     .hud-actions {
       pointer-events: auto;
@@ -279,7 +247,6 @@
       font-size: 22px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
 
     .mini-btn {
@@ -296,14 +263,17 @@
     #asset-banner {
       pointer-events: auto;
       margin-top: 8px;
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 12px;
-      background: rgba(127, 29, 29, 0.92);
-      border: 1px solid rgba(254, 202, 202, 0.5);
+      background: rgba(127, 29, 29, 0.94);
+      border: 1px solid rgba(254, 202, 202, 0.55);
       color: #fff;
       font-size: 12px;
       font-weight: 700;
-      line-height: 1.35;
+      line-height: 1.4;
+      white-space: pre-line;
+      max-height: 130px;
+      overflow-y: auto;
     }
 
     #status-toast {
@@ -311,20 +281,18 @@
       margin-top: 8px;
       padding: 9px 18px;
       border-radius: 999px;
-      background: rgba(8, 13, 24, 0.88);
+      background: rgba(8, 13, 24, 0.9);
       border: 1px solid rgba(245, 194, 107, 0.45);
       color: var(--gold-bright);
       font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.02em;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
     }
 
     #gift-feed {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-width: 300px;
+      max-width: 320px;
       margin-bottom: 8px;
     }
 
@@ -334,10 +302,8 @@
       gap: 9px;
       padding: 7px 11px;
       border-radius: 14px;
-      background: rgba(10, 16, 28, 0.88);
+      background: rgba(10, 16, 28, 0.9);
       border: 1px solid rgba(245, 194, 107, 0.4);
-      backdrop-filter: blur(8px);
-      animation: popIn 0.22s ease-out;
     }
 
     .gift-item img {
@@ -345,41 +311,21 @@
       height: 32px;
       border-radius: 8px;
       object-fit: cover;
-      background: rgba(255, 255, 255, 0.08);
     }
 
-    .gift-item-meta {
-      font-size: 12px;
-      line-height: 1.25;
-    }
+    .gift-item-meta { font-size: 12px; }
+    .gift-item-meta strong { color: var(--gold-bright); }
 
-    .gift-item-meta strong {
-      color: var(--gold-bright);
-    }
-
-    @keyframes popIn {
-      from { transform: translateY(10px) scale(0.94); opacity: 0; }
-      to { transform: translateY(0) scale(1); opacity: 1; }
-    }
-
-    .hud-bottom {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .hud-bottom { display: flex; flex-direction: column; gap: 8px; }
 
     .test-bar {
       pointer-events: auto;
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 2px;
       scrollbar-width: none;
     }
-
-    .test-bar::-webkit-scrollbar {
-      display: none;
-    }
+    .test-bar::-webkit-scrollbar { display: none; }
 
     .test-chip {
       flex: 0 0 auto;
@@ -389,19 +335,14 @@
       padding: 7px 11px;
       border-radius: 12px;
       border: 1px solid rgba(245, 194, 107, 0.35);
-      background: rgba(10, 16, 28, 0.88);
+      background: rgba(10, 16, 28, 0.9);
       color: var(--text);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .test-chip img {
-      width: 20px;
-      height: 20px;
-      border-radius: 5px;
-      object-fit: cover;
-    }
+    .test-chip img { width: 20px; height: 20px; border-radius: 5px; object-fit: cover; }
 
     #cup-labels {
       position: fixed;
@@ -416,20 +357,15 @@
       transform: translate(-50%, -100%);
       padding: 3px 8px;
       border-radius: 999px;
-      background: rgba(7, 12, 22, 0.86);
-      border: 1px solid rgba(245, 194, 107, 0.7);
+      background: rgba(7, 12, 22, 0.88);
+      border: 1px solid rgba(245, 194, 107, 0.75);
       color: var(--gold-bright);
       font-size: 12px;
       font-weight: 800;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     }
 
-    .cup-badge .votes {
-      color: var(--teal);
-      margin-left: 4px;
-      font-size: 11px;
-    }
+    .cup-badge .votes { color: var(--teal); margin-left: 4px; font-size: 11px; }
 
     #confetti-canvas {
       position: fixed;
@@ -458,21 +394,9 @@
       border-radius: 22px;
       padding: 22px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     }
 
-    .modal-card h2 {
-      margin: 0 0 8px;
-      font-size: 24px;
-      color: var(--gold-bright);
-    }
-
-    .modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 16px;
-    }
+    .modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
 
     #mod-screen {
       position: fixed;
@@ -483,19 +407,11 @@
       background: linear-gradient(180deg, #070d18, #04070d);
     }
 
-    .mod-wrap {
-      max-width: 560px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
+    .mod-wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
     .mod-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
       background: var(--panel-bg);
       border: 1px solid var(--panel-border);
       border-radius: 18px;
@@ -504,8 +420,6 @@
 
     .status-pill {
       display: inline-flex;
-      align-items: center;
-      gap: 6px;
       padding: 5px 10px;
       border-radius: 999px;
       font-size: 12px;
@@ -513,23 +427,10 @@
       background: rgba(148, 163, 184, 0.16);
       color: var(--muted);
     }
+    .status-pill.ok { background: rgba(45, 212, 191, 0.16); color: var(--teal); }
+    .status-pill.paused { background: rgba(251, 191, 36, 0.2); color: #fde047; }
 
-    .status-pill.ok {
-      background: rgba(45, 212, 191, 0.16);
-      color: var(--teal);
-    }
-
-    .status-pill.paused {
-      background: rgba(251, 191, 36, 0.2);
-      color: #fde047;
-    }
-
-    .gift-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
+    .gift-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .gift-btn {
       display: flex;
       align-items: center;
@@ -542,30 +443,9 @@
       text-align: left;
       cursor: pointer;
     }
-
-    .gift-btn:active {
-      transform: scale(0.97);
-    }
-
-    .gift-btn img {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      object-fit: cover;
-      flex: 0 0 auto;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .gift-btn-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--gold-bright);
-    }
-
-    .gift-btn-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .gift-btn img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+    .gift-btn-title { font-size: 14px; font-weight: 800; color: var(--gold-bright); }
+    .gift-btn-sub { font-size: 11px; color: var(--muted); }
 
     .log-box {
       background: rgba(0, 0, 0, 0.45);
@@ -590,7 +470,6 @@
       font-size: 36px;
       font-weight: 900;
       color: var(--gold-bright);
-      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.8);
       animation: floatUp 0.9s ease-out forwards;
     }
 
@@ -617,7 +496,6 @@
   <canvas id="confetti-canvas"></canvas>
   <div id="cup-labels"></div>
 
-  
   <section id="entry-screen" class="screen">
     <div class="brand-card">
       <div class="badge">TikTok LIVE • Korsan Teması</div>
@@ -636,7 +514,7 @@
       </div>
 
       <div class="room-box">
-        <label class="room-label" for="room-code-input">Oda Kodu (İnternet Eşleşmesi)</label>
+        <label class="room-label" for="room-code-input">Oda Kodu</label>
         <div class="room-row">
           <input id="room-code-input" type="text" maxlength="32" spellcheck="false" />
           <button id="renew-room-btn" class="btn" type="button">Yenile</button>
@@ -651,39 +529,20 @@
     </div>
   </section>
 
-  
   <div id="hud" class="hidden">
     <div>
       <div class="hud-top">
         <div class="score-panel">
-          <div class="stat">
-            <div class="stat-label">Puan</div>
-            <div id="hud-score" class="stat-val">0</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label">Seviye</div>
-            <div id="hud-level" class="stat-val">1</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label">Seri</div>
-            <div id="hud-streak" class="stat-val">0</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label">Rekor</div>
-            <div id="hud-best" class="stat-val">0</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label">Bardak</div>
-            <div id="hud-cups" class="stat-val">2</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label">Hata</div>
-            <div id="hud-fails" class="stat-val">0/3</div>
-          </div>
+          <div class="stat"><div class="stat-label">Puan</div><div id="hud-score" class="stat-val">0</div></div>
+          <div class="stat"><div class="stat-label">Seviye</div><div id="hud-level" class="stat-val">1</div></div>
+          <div class="stat"><div class="stat-label">Seri</div><div id="hud-streak" class="stat-val">0</div></div>
+          <div class="stat"><div class="stat-label">Rekor</div><div id="hud-best" class="stat-val">0</div></div>
+          <div class="stat"><div class="stat-label">Bardak</div><div id="hud-cups" class="stat-val">2</div></div>
+          <div class="stat"><div class="stat-label">Hata</div><div id="hud-fails" class="stat-val">0/3</div></div>
         </div>
 
         <div class="hud-actions">
-          <button id="pause-btn" class="pause-btn" type="button" title="Duraklat / Devam">❚❚</button>
+          <button id="pause-btn" class="pause-btn" type="button">❚❚</button>
           <button id="toggle-test-btn" class="mini-btn" type="button">Test Gizle</button>
           <button id="net-status-btn" class="mini-btn" type="button">Oda: Bekleniyor</button>
         </div>
@@ -699,11 +558,10 @@
     </div>
   </div>
 
-  
   <div id="pause-modal" class="modal-backdrop hidden">
     <div class="modal-card">
-      <h2>Duraklatıldı</h2>
-      <p class="subtitle" style="margin-bottom:0;">Gelen hediyeler sıraya alındı. Devam edince kaldığı yerden uygulanır.</p>
+      <h2 style="margin:0 0 8px;color:var(--gold-bright);">Duraklatıldı</h2>
+      <p class="subtitle" style="margin-bottom:0;">Gelen hediyeler sıraya alındı. Devam edince uygulanır.</p>
       <div class="modal-actions">
         <button id="resume-btn" class="btn btn-gold" type="button">Devam Et</button>
         <button id="restart-btn" class="btn" type="button">Yeniden Başlat</button>
@@ -713,7 +571,6 @@
     </div>
   </div>
 
-  
   <section id="mod-screen" class="hidden">
     <div class="mod-wrap">
       <div class="mod-header">
@@ -739,7 +596,7 @@
       <div id="mod-gift-grid" class="gift-grid"></div>
 
       <div class="room-box" style="margin-bottom:0;">
-        <label class="room-label">Seyirci Yorum Oyu Simülasyonu (Bardak #)</label>
+        <label class="room-label">Seyirci Yorum Oyu (Bardak #)</label>
         <div id="mod-vote-row" class="test-bar"></div>
       </div>
 
@@ -750,12 +607,15 @@
   <script type="module">
     import * as THREE from 'three';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+    import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
     import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
     import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
-    const STORAGE_KEY = 'bardak_oyunu_korsan_v1';
+    const STORAGE_KEY = 'bardak_oyunu_korsan_v2';
     const MAX_CUPS = 70;
     const MIN_CUPS = 2;
     const MAX_LEVEL = 40;
@@ -811,15 +671,8 @@
     }
 
     function loadSavedState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return null;
-        return JSON.parse(raw);
-      } catch (_) {
-        return null;
-      }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (_) { return null; }
     }
-
     function saveState(patch) {
       try {
         const prev = loadSavedState() || {};
@@ -862,31 +715,23 @@
       giftQueue: [],
       processedCmds: new Set(),
       effects: {
-        speedMult: 1,
-        speedUntil: 0,
-        bounceUntil: 0,
-        scaleUntil: 0,
-        ghostUntil: 0,
-        reverseUntil: 0,
-        quakeUntil: 0,
-        spinUntil: 0,
-        fogUntil: 0,
-        extraShuffles: 0,
-        chaosUntil: 0
+        speedUntil: 0, bounceUntil: 0, scaleUntil: 0, ghostUntil: 0,
+        reverseUntil: 0, quakeUntil: 0, spinUntil: 0, fogUntil: 0,
+        extraShuffles: 0, chaosUntil: 0
       },
-      missingAssets: new Set(),
+      assetErrors: new Map(),
       fps: 60,
       qualityLevel: 2
     };
 
-    function setToast(text) {
-      statusToast.textContent = text;
-    }
+    function setToast(text) { statusToast.textContent = text; }
 
-    function reportMissingAsset(name) {
-      state.missingAssets.add(name);
+    function reportAssetError(file, reason) {
+      state.assetErrors.set(file, reason);
       assetBanner.classList.remove('hidden');
-      assetBanner.textContent = 'Eksik dosya: ' + Array.from(state.missingAssets).join(', ') + ' (yedek görsel/model aktif)';
+      const lines = [];
+      state.assetErrors.forEach((msg, name) => lines.push(name + ': ' + msg));
+      assetBanner.textContent = lines.join('\n');
     }
 
     function updateHud() {
@@ -906,20 +751,42 @@
     }
 
     const canvasWrap = document.getElementById('canvas-wrap');
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      powerPreference: 'high-performance'
-    });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.18;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     canvasWrap.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x0b1628, 0.018);
+    scene.fog = new THREE.FogExp2(0x0b1628, 0.012);
+
+    function setFallbackOceanBackground() {
+      const bgCanvas = document.createElement('canvas');
+      bgCanvas.width = 512;
+      bgCanvas.height = 512;
+      const g = bgCanvas.getContext('2d');
+      const grad = g.createLinearGradient(0, 0, 0, 512);
+      grad.addColorStop(0, '#07142b');
+      grad.addColorStop(0.52, '#173e6e');
+      grad.addColorStop(0.56, '#0b223a');
+      grad.addColorStop(1, '#040d18');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 512, 512);
+
+      g.fillStyle = 'rgba(255, 232, 180, 0.9)';
+      g.beginPath();
+      g.arc(380, 110, 34, 0, Math.PI * 2);
+      g.fill();
+
+      const tex = new THREE.CanvasTexture(bgCanvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      scene.background = tex;
+    }
+    setFallbackOceanBackground();
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -930,142 +797,147 @@
 
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(
-      new THREE.Vector2(window.innerWidth, window.innerHeight),
-      0.42,
-      0.45,
-      0.82
-    );
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.35, 0.4, 0.86);
     composer.addPass(bloomPass);
 
-    const hemiLight = new THREE.HemisphereLight(0x88b4ff, 0x3d220a, 0.85);
-    scene.add(hemiLight);
+    scene.add(new THREE.HemisphereLight(0x9ec5ff, 0x4d2b0d, 1.05));
 
-    const moonLight = new THREE.DirectionalLight(0xa7cbff, 1.45);
+    const moonLight = new THREE.DirectionalLight(0xb6d4ff, 1.55);
     moonLight.position.set(-7, 15, 8);
     moonLight.castShadow = true;
     moonLight.shadow.mapSize.set(1024, 1024);
-    moonLight.shadow.camera.near = 1;
-    moonLight.shadow.camera.far = 45;
-    const d = 14;
-    moonLight.shadow.camera.left = -d;
-    moonLight.shadow.camera.right = d;
-    moonLight.shadow.camera.top = d;
-    moonLight.shadow.camera.bottom = -d;
     moonLight.shadow.bias = -0.0006;
     scene.add(moonLight);
 
-    const lanternLeft = new THREE.PointLight(0xff9b2e, 7.5, 22, 1.6);
-    lanternLeft.position.set(-6.5, 4.2, 3.8);
+    const lanternLeft = new THREE.PointLight(0xff9b2e, 8.5, 24, 1.5);
+    lanternLeft.position.set(-6.5, 4.4, 4.0);
     scene.add(lanternLeft);
 
-    const lanternRight = new THREE.PointLight(0xffaa3b, 7.5, 22, 1.6);
-    lanternRight.position.set(6.5, 4.2, 3.8);
+    const lanternRight = new THREE.PointLight(0xffaa3b, 8.5, 24, 1.5);
+    lanternRight.position.set(6.5, 4.4, 4.0);
     scene.add(lanternRight);
 
     const worldGroup = new THREE.Group();
     scene.add(worldGroup);
 
-    const bgTexLoader = new THREE.TextureLoader();
-    bgTexLoader.load(
-      'korsan_arka.jpg',
-      (tex) => {
-        tex.colorSpace = THREE.SRGBColorSpace;
-        scene.background = tex;
-      },
-      undefined,
-      () => {
-        reportMissingAsset('korsan_arka.jpg');
-        const bgCanvas = document.createElement('canvas');
-        bgCanvas.width = 512;
-        bgCanvas.height = 512;
-        const g = bgCanvas.getContext('2d');
-        const grad = g.createLinearGradient(0, 0, 0, 512);
-        grad.addColorStop(0, '#071124');
-        grad.addColorStop(0.55, '#13315c');
-        grad.addColorStop(1, '#061526');
-        g.fillStyle = grad;
-        g.fillRect(0, 0, 512, 512);
-        scene.background = new THREE.CanvasTexture(bgCanvas);
+    async function checkFileReachable(url) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) return { ok: false, reason: 'HTTP ' + res.status + ' ' + res.statusText };
+        return { ok: true };
+      } catch (err) {
+        return { ok: false, reason: err?.message || 'Ağ hatası' };
       }
-    );
+    }
+
+    (async () => {
+      const probe = await checkFileReachable('./korsan_arka.jpg');
+      if (!probe.ok) {
+        reportAssetError('korsan_arka.jpg', probe.reason);
+        return;
+      }
+      new THREE.TextureLoader().load(
+        './korsan_arka.jpg',
+        (tex) => {
+          tex.colorSpace = THREE.SRGBColorSpace;
+          scene.background = tex;
+        },
+        undefined,
+        () => reportAssetError('korsan_arka.jpg', 'Görsel çözümlenemedi')
+      );
+    })();
 
     const tableGroup = new THREE.Group();
     worldGroup.add(tableGroup);
 
     const tableFallbackMesh = new THREE.Mesh(
       new THREE.CylinderGeometry(7.2, 7.6, 0.7, 48),
-      new THREE.MeshStandardMaterial({ color: 0x3b2312, roughness: 0.65, metalness: 0.15 })
+      new THREE.MeshStandardMaterial({ color: 0x4b2d16, roughness: 0.62, metalness: 0.18 })
     );
     tableFallbackMesh.position.y = -0.35;
     tableFallbackMesh.receiveShadow = true;
     tableGroup.add(tableFallbackMesh);
 
     const compassRing = new THREE.Mesh(
-      new THREE.RingGeometry(4.4, 4.65, 64),
+      new THREE.RingGeometry(4.4, 4.68, 64),
       new THREE.MeshStandardMaterial({
         color: 0xf5c26b,
-        emissive: 0x7c4a08,
-        emissiveIntensity: 0.65,
+        emissive: 0x854f08,
+        emissiveIntensity: 0.7,
         metalness: 0.9,
-        roughness: 0.25,
+        roughness: 0.22,
         side: THREE.DoubleSide
       })
     );
     compassRing.rotation.x = -Math.PI / 2;
-    compassRing.position.y = 0.02;
+    compassRing.position.y = 0.03;
     tableGroup.add(compassRing);
 
-    const gltfLoader = new GLTFLoader();
-    gltfLoader.load(
-      'korsan_masa.glb',
-      (gltf) => {
-        tableGroup.remove(tableFallbackMesh);
-        const model = gltf.scene;
-        const box = new THREE.Box3().setFromObject(model);
-        const size = box.getSize(new THREE.Vector3());
-        const maxDim = Math.max(size.x, size.z, 0.001);
-        const s = 14.5 / maxDim;
-        model.scale.setScalar(s);
-        box.setFromObject(model);
-        model.position.y = -box.max.y;
-        model.traverse((child) => {
-          if (child.isMesh) {
-            child.receiveShadow = true;
-            child.castShadow = true;
-          }
-        });
-        tableGroup.add(model);
-      },
-      undefined,
-      () => reportMissingAsset('korsan_masa.glb')
-    );
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/');
 
-    const ballGeo = new THREE.SphereGeometry(0.34, 24, 24);
-    const ballMat = new THREE.MeshStandardMaterial({
-      color: 0xffd15c,
-      emissive: 0x8a5200,
-      emissiveIntensity: 0.35,
-      metalness: 0.96,
-      roughness: 0.14
-    });
-    const goldBall = new THREE.Mesh(ballGeo, ballMat);
+    const ktx2Loader = new KTX2Loader();
+    ktx2Loader.setTranscoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/basis/');
+    ktx2Loader.detectSupport(renderer);
+
+    const gltfLoader = new GLTFLoader();
+    gltfLoader.setDRACOLoader(dracoLoader);
+    gltfLoader.setKTX2Loader(ktx2Loader);
+    gltfLoader.setMeshoptDecoder(MeshoptDecoder);
+
+    (async () => {
+      const probe = await checkFileReachable('./korsan_masa.glb');
+      if (!probe.ok) {
+        reportAssetError('korsan_masa.glb', probe.reason);
+        return;
+      }
+      gltfLoader.load(
+        './korsan_masa.glb',
+        (gltf) => {
+          tableGroup.remove(tableFallbackMesh);
+          const model = gltf.scene;
+          const box = new THREE.Box3().setFromObject(model);
+          const size = box.getSize(new THREE.Vector3());
+          const s = 14.5 / Math.max(size.x, size.z, 0.001);
+          model.scale.setScalar(s);
+          box.setFromObject(model);
+          model.position.y = -box.max.y;
+          model.traverse((c) => {
+            if (c.isMesh) { c.receiveShadow = true; c.castShadow = true; }
+          });
+          tableGroup.add(model);
+        },
+        undefined,
+        (err) => reportAssetError('korsan_masa.glb', err?.message || 'GLB parse hatası')
+      );
+    })();
+
+    const goldBall = new THREE.Mesh(
+      new THREE.SphereGeometry(0.34, 24, 24),
+      new THREE.MeshStandardMaterial({
+        color: 0xffd15c,
+        emissive: 0x8a5200,
+        emissiveIntensity: 0.35,
+        metalness: 0.96,
+        roughness: 0.14
+      })
+    );
     goldBall.castShadow = true;
     worldGroup.add(goldBall);
 
-    const ballGlow = new THREE.PointLight(0xffcf56, 2.2, 4.5);
+    const ballGlow = new THREE.PointLight(0xffcf56, 2.4, 5.0);
     worldGroup.add(ballGlow);
 
     function createFallbackCupGeometry() {
       const pts = [
         new THREE.Vector2(0.01, 0.0),
-        new THREE.Vector2(0.56, 0.0),
-        new THREE.Vector2(0.68, 0.55),
-        new THREE.Vector2(0.52, 1.35),
-        new THREE.Vector2(0.45, 1.48),
-        new THREE.Vector2(0.39, 1.42),
-        new THREE.Vector2(0.44, 0.62),
-        new THREE.Vector2(0.01, 0.62)
+        new THREE.Vector2(0.60, 0.0),
+        new THREE.Vector2(0.72, 0.58),
+        new THREE.Vector2(0.54, 1.38),
+        new THREE.Vector2(0.46, 1.52),
+        new THREE.Vector2(0.40, 1.45),
+        new THREE.Vector2(0.45, 0.65),
+        new THREE.Vector2(0.01, 0.65)
       ];
       const geo = new THREE.LatheGeometry(pts, 28);
       geo.computeVertexNormals();
@@ -1073,14 +945,14 @@
     }
 
     const cupMaterial = new THREE.MeshStandardMaterial({
-      color: 0x8d5524,
-      roughness: 0.42,
-      metalness: 0.32
+      color: 0x9b5d27,
+      roughness: 0.38,
+      metalness: 0.35
     });
 
     let cupInstanced = null;
     const hitMeshes = [];
-    const hitGeo = new THREE.CylinderGeometry(0.68, 0.72, 1.55, 12);
+    const hitGeo = new THREE.CylinderGeometry(0.72, 0.76, 1.6, 12);
     const hitMat = new THREE.MeshBasicMaterial({ visible: false });
 
     function rebuildCupInstanced(geometry, material) {
@@ -1091,43 +963,46 @@
       cupInstanced = new THREE.InstancedMesh(geometry, material, MAX_CUPS);
       cupInstanced.castShadow = true;
       cupInstanced.receiveShadow = true;
+      cupInstanced.frustumCulled = false;
       cupInstanced.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       worldGroup.add(cupInstanced);
     }
 
     rebuildCupInstanced(createFallbackCupGeometry(), cupMaterial);
 
-    gltfLoader.load(
-      'korsan_bardak.glb',
-      (gltf) => {
-        let foundMesh = null;
-        gltf.scene.traverse((child) => {
-          if (child.isMesh && !foundMesh) foundMesh = child;
-        });
-        if (!foundMesh) {
-          reportMissingAsset('korsan_bardak.glb');
-          return;
-        }
-        const geo = foundMesh.geometry.clone();
-        geo.computeBoundingBox();
-        const box = geo.boundingBox;
-        const size = new THREE.Vector3();
-        box.getSize(size);
-        const maxH = Math.max(size.y, 0.001);
-        const scale = 1.45 / maxH;
-        geo.scale(scale, scale, scale);
-        geo.rotateX(Math.PI);
-        geo.computeBoundingBox();
-        const aligned = geo.boundingBox;
-        geo.translate(0, -aligned.min.y, 0);
-        geo.computeVertexNormals();
-        const mat = Array.isArray(foundMesh.material) ? foundMesh.material[0] : (foundMesh.material || cupMaterial);
-        rebuildCupInstanced(geo, mat);
-        layoutCups(false);
-      },
-      undefined,
-      () => reportMissingAsset('korsan_bardak.glb')
-    );
+    (async () => {
+      const probe = await checkFileReachable('./korsan_bardak.glb');
+      if (!probe.ok) {
+        reportAssetError('korsan_bardak.glb', probe.reason);
+        return;
+      }
+      gltfLoader.load(
+        './korsan_bardak.glb',
+        (gltf) => {
+          let foundMesh = null;
+          gltf.scene.traverse((c) => { if (c.isMesh && !foundMesh) foundMesh = c; });
+          if (!foundMesh) {
+            reportAssetError('korsan_bardak.glb', 'Mesh bulunamadı');
+            return;
+          }
+          const geo = foundMesh.geometry.clone();
+          geo.computeBoundingBox();
+          const size = new THREE.Vector3();
+          geo.boundingBox.getSize(size);
+          const scale = 1.48 / Math.max(size.y, 0.001);
+          geo.scale(scale, scale, scale);
+          geo.rotateX(Math.PI);
+          geo.computeBoundingBox();
+          geo.translate(0, -geo.boundingBox.min.y, 0);
+          geo.computeVertexNormals();
+          const mat = Array.isArray(foundMesh.material) ? foundMesh.material[0] : (foundMesh.material || cupMaterial);
+          rebuildCupInstanced(geo, mat);
+          layoutCups(false);
+        },
+        undefined,
+        (err) => reportAssetError('korsan_bardak.glb', err?.message || 'GLB parse hatası')
+      );
+    })();
 
     const cups = [];
     const tempObj = new THREE.Object3D();
@@ -1135,37 +1010,29 @@
     function computeGridSlots(count) {
       const cols = Math.max(2, Math.ceil(Math.sqrt(count * 1.15)));
       const rows = Math.ceil(count / cols);
-      const spacing = count <= 5 ? 2.15 : Math.max(1.28, 10.2 / cols);
+      const spacing = count <= 5 ? 2.2 : Math.max(1.28, 10.2 / cols);
       const slots = [];
       for (let i = 0; i < count; i++) {
         const r = Math.floor(i / cols);
         const c = i % cols;
         const rowCount = r === rows - 1 ? count - r * cols : cols;
-        const x = (c - (rowCount - 1) / 2) * spacing;
-        const z = (r - (rows - 1) / 2) * spacing;
-        slots.push({ x, z, scale: Math.min(1, spacing / 1.48) });
+        slots.push({
+          x: (c - (rowCount - 1) / 2) * spacing,
+          z: (r - (rows - 1) / 2) * spacing,
+          scale: Math.min(1, spacing / 1.48)
+        });
       }
-      return { slots, spacing };
+      return { slots, spacing, cols };
     }
 
     function updateCameraForCount(count) {
-      const { spacing } = computeGridSlots(count);
-      const cols = Math.max(2, Math.ceil(Math.sqrt(count * 1.15)));
-      const span = cols * spacing;
-      const dist = Math.max(8.5, span * 1.12 + 4.2);
-      gsap.to(camera.position, {
-        x: 0,
-        y: dist * 0.72,
-        z: dist * 0.92,
-        duration: 0.55,
-        ease: 'power2.out'
-      });
+      const { spacing, cols } = computeGridSlots(count);
+      const dist = Math.max(8.5, cols * spacing * 1.12 + 4.2);
+      gsap.to(camera.position, { x: 0, y: dist * 0.72, z: dist * 0.92, duration: 0.5, ease: 'power2.out' });
     }
 
     function rebuildHitMeshes(count) {
-      while (hitMeshes.length) {
-        worldGroup.remove(hitMeshes.pop());
-      }
+      while (hitMeshes.length) worldGroup.remove(hitMeshes.pop());
       for (let i = 0; i < count; i++) {
         const m = new THREE.Mesh(hitGeo, hitMat);
         m.userData.cupIndex = i;
@@ -1180,26 +1047,15 @@
       cups.length = 0;
       for (let i = 0; i < state.cupCount; i++) {
         const slot = slots[i];
-        const cup = {
-          index: i,
-          x: slot.x,
-          y: 0,
-          z: slot.z,
-          baseScale: slot.scale,
-          scale: slot.scale,
-          lift: 0,
-          rotY: 0,
-          opacity: 1
-        };
-        cups.push(cup);
+        cups.push({ index: i, x: slot.x, y: 0, z: slot.z, baseScale: slot.scale, scale: slot.scale, lift: 0, rotY: 0 });
         if (hitMeshes[i]) {
-          hitMeshes[i].position.set(cup.x, 0.75, cup.z);
-          hitMeshes[i].scale.setScalar(cup.scale);
+          hitMeshes[i].position.set(slot.x, 0.75, slot.z);
+          hitMeshes[i].scale.setScalar(slot.scale);
         }
       }
       updateCameraForCount(state.cupCount);
       syncCupLabels();
-      if (!animate) syncInstances();
+      syncInstances();
     }
 
     function syncInstances() {
@@ -1211,14 +1067,14 @@
           tempObj.rotation.set(0, c.rotY, 0);
           tempObj.scale.setScalar(c.scale);
         } else {
-          tempObj.position.set(0, -50, 0);
+          tempObj.position.set(0, -80, 0);
           tempObj.scale.setScalar(0.0001);
         }
         tempObj.updateMatrix();
         cupInstanced.setMatrixAt(i, tempObj.matrix);
         if (hitMeshes[i]) {
-          hitMeshes[i].position.set(c.x, c.y + c.lift + 0.75, c.z);
-          hitMeshes[i].scale.setScalar(c.scale);
+          hitMeshes[i].position.set(cups[i].x, cups[i].y + cups[i].lift + 0.75, cups[i].z);
+          hitMeshes[i].scale.setScalar(cups[i].scale);
         }
       }
       cupInstanced.instanceMatrix.needsUpdate = true;
@@ -1253,10 +1109,7 @@
         const el = labelNodes[i];
         if (!c || !el) continue;
         proj.set(c.x, c.y + c.lift + 1.65 * c.scale, c.z).project(camera);
-        if (proj.z > 1) {
-          el.style.display = 'none';
-          continue;
-        }
+        if (proj.z > 1) { el.style.display = 'none'; continue; }
         el.style.display = 'block';
         el.style.left = ((proj.x * 0.5 + 0.5) * window.innerWidth) + 'px';
         el.style.top = ((-proj.y * 0.5 + 0.5) * window.innerHeight) + 'px';
@@ -1276,16 +1129,12 @@
         const a = cups[idxA];
         const b = cups[idxB];
         if (!a || !b) return resolve();
-
         const startA = { x: a.x, z: a.z };
         const startB = { x: b.x, z: b.z };
-        const midX = (startA.x + startB.x) * 0.5;
-        const midZ = (startA.z + startB.z) * 0.5;
         const dx = startB.x - startA.x;
         const dz = startB.z - startA.z;
         const perpX = (-dz) * (reverse ? -0.35 : 0.35);
-        const perpZ = (dx) * (reverse ? -0.35 : 0.35);
-
+        const perpZ = dx * (reverse ? -0.35 : 0.35);
         const duration = Math.max(0.18, 0.52 / getSpeedMultiplier());
         const obj = { t: 0 };
 
@@ -1300,7 +1149,6 @@
             a.x = THREE.MathUtils.lerp(startA.x, startB.x, t) + perpX * arc;
             a.z = THREE.MathUtils.lerp(startA.z, startB.z, t) + perpZ * arc;
             a.lift = arc * 0.65;
-
             b.x = THREE.MathUtils.lerp(startB.x, startA.x, t) - perpX * arc;
             b.z = THREE.MathUtils.lerp(startB.z, startA.z, t) - perpZ * arc;
             b.lift = arc * 0.32;
@@ -1319,57 +1167,54 @@
     let roundToken = 0;
     async function startRound() {
       const myToken = ++roundToken;
-      state.votes = {};
-      syncCupLabels();
-      state.phase = 'SHOWING';
-      setToast('Altın top gösteriliyor...');
+      try {
+        if (!cups.length) layoutCups(false);
+        state.votes = {};
+        syncCupLabels();
+        state.phase = 'SHOWING';
+        setToast('Altın top gösteriliyor...');
 
-      state.ballCupIndex = Math.floor(Math.random() * state.cupCount);
-      const targetCup = cups[state.ballCupIndex];
+        state.ballCupIndex = Math.floor(Math.random() * state.cupCount);
+        const targetCup = cups[state.ballCupIndex];
+        goldBall.position.set(targetCup.x, 0.34, targetCup.z);
+        ballGlow.position.set(targetCup.x, 0.7, targetCup.z);
+        goldBall.visible = true;
 
-      goldBall.position.set(targetCup.x, 0.34, targetCup.z);
-      ballGlow.position.set(targetCup.x, 0.7, targetCup.z);
-      goldBall.visible = true;
-
-      await gsap.to(targetCup, { lift: 1.45, duration: 0.45, ease: 'power2.out' });
-      await new Promise((r) => setTimeout(r, 650));
-      if (myToken !== roundToken) return;
-      await gsap.to(targetCup, { lift: 0, duration: 0.35, ease: 'power2.in' });
-
-      goldBall.visible = false;
-      state.phase = 'SHUFFLING';
-      setToast('Bardaklar karışıyor...');
-      playTone(320, 0.14, 'triangle', 0.06);
-
-      const baseSwaps = Math.min(28, 3 + Math.floor(state.level * 0.8) + Math.floor(state.cupCount * 0.15));
-      const totalSwaps = baseSwaps + state.effects.extraShuffles;
-      state.effects.extraShuffles = 0;
-
-      for (let s = 0; s < totalSwaps; s++) {
+        await gsap.to(targetCup, { lift: 1.45, duration: 0.45, ease: 'power2.out' });
+        await new Promise((r) => setTimeout(r, 650));
         if (myToken !== roundToken) return;
-        while (state.paused) {
-          await new Promise((r) => setTimeout(r, 120));
+        await gsap.to(targetCup, { lift: 0, duration: 0.35, ease: 'power2.in' });
+
+        goldBall.visible = false;
+        state.phase = 'SHUFFLING';
+        setToast('Bardaklar karışıyor...');
+        playTone(320, 0.14, 'triangle', 0.06);
+
+        const baseSwaps = Math.min(28, 3 + Math.floor(state.level * 0.8) + Math.floor(state.cupCount * 0.15));
+        const totalSwaps = baseSwaps + state.effects.extraShuffles;
+        state.effects.extraShuffles = 0;
+
+        for (let s = 0; s < totalSwaps; s++) {
           if (myToken !== roundToken) return;
+          while (state.paused) {
+            await new Promise((r) => setTimeout(r, 120));
+            if (myToken !== roundToken) return;
+          }
+          const i = Math.floor(Math.random() * state.cupCount);
+          let j = Math.floor(Math.random() * state.cupCount);
+          if (i === j) j = (i + 1) % state.cupCount;
+          await swapCupsArc(i, j, performance.now() < state.effects.reverseUntil);
         }
-        const i = Math.floor(Math.random() * state.cupCount);
-        let j = Math.floor(Math.random() * state.cupCount);
-        if (i === j) j = (i + 1) % state.cupCount;
-        const reverse = performance.now() < state.effects.reverseUntil;
-        await swapCupsArc(i, j, reverse);
+
+        if (myToken !== roundToken) return;
+        state.phase = 'PICKING';
+        setToast('Top hangi bardağın altında? Numara yorumla veya dokun!');
+        syncCupLabels();
+      } catch (err) {
+        state.phase = 'PICKING';
+        setToast('Tahmin zamanı!');
+        syncCupLabels();
       }
-
-      if (myToken !== roundToken) return;
-      state.phase = 'PICKING';
-      setToast('Top hangi bardağın altında? Numara yorumla veya dokun!');
-      syncCupLabels();
-    }
-
-    function spawnScorePop(text) {
-      const el = document.createElement('div');
-      el.className = 'score-pop';
-      el.textContent = text;
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 920);
     }
 
     const confettiCanvas = document.getElementById('confetti-canvas');
@@ -1396,19 +1241,21 @@
       confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
       for (let i = confettiParticles.length - 1; i >= 0; i--) {
         const p = confettiParticles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.28;
-        p.life -= 0.015;
-        if (p.life <= 0) {
-          confettiParticles.splice(i, 1);
-          continue;
-        }
+        p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.life -= 0.015;
+        if (p.life <= 0) { confettiParticles.splice(i, 1); continue; }
         confettiCtx.globalAlpha = Math.max(0, p.life);
         confettiCtx.fillStyle = p.color;
         confettiCtx.fillRect(p.x, p.y, p.size, p.size * 0.65);
       }
       confettiCtx.globalAlpha = 1;
+    }
+
+    function spawnScorePop(text) {
+      const el = document.createElement('div');
+      el.className = 'score-pop';
+      el.textContent = text;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 920);
     }
 
     async function handlePickCup(idx) {
@@ -1461,10 +1308,12 @@
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(hitMeshes, false);
-      if (hits.length > 0) {
-        handlePickCup(hits[0].object.userData.cupIndex);
-      }
+      if (hits.length > 0) handlePickCup(hits[0].object.userData.cupIndex);
     });
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
 
     function pushGiftFeed(gift, username, customIcon) {
       const item = document.createElement('div');
@@ -1472,20 +1321,14 @@
       const img = document.createElement('img');
       img.src = customIcon || gift.png;
       img.alt = gift.label;
-      img.onerror = () => {
-        img.style.display = 'none';
-      };
+      img.onerror = () => { img.style.display = 'none'; };
       const meta = document.createElement('div');
       meta.className = 'gift-item-meta';
-      meta.innerHTML = '<strong>' + escapeHtml(username || 'İzleyici') + '</strong> → ' + escapeHtml(gift.label) + ' <span style="color:#94a3b8">(' + escapeHtml(gift.sub) + ')</span>';
+      meta.innerHTML = '<strong>' + escapeHtml(username || 'İzleyici') + '</strong> → ' + escapeHtml(gift.label);
       item.appendChild(img);
       item.appendChild(meta);
       giftFeed.prepend(item);
       while (giftFeed.children.length > 4) giftFeed.lastElementChild.remove();
-    }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
     function applyGiftNow(payload) {
@@ -1495,46 +1338,18 @@
       playTone(440 + gift.tier * 110, 0.18, 'sine', 0.09);
 
       switch (gift.key) {
-        case 'rose':
-          state.effects.extraShuffles = Math.min(18, state.effects.extraShuffles + 3);
-          break;
-        case 'speed':
-          state.effects.speedUntil = Math.max(state.effects.speedUntil, now + 9000);
-          break;
-        case 'bounce':
-          state.effects.bounceUntil = Math.max(state.effects.bounceUntil, now + 8000);
-          break;
-        case 'plus1':
-          state.cupCount = Math.min(MAX_CUPS, state.cupCount + 1);
-          layoutCups(true);
-          break;
-        case 'plus2':
-          state.cupCount = Math.min(MAX_CUPS, state.cupCount + 2);
-          layoutCups(true);
-          break;
-        case 'scale':
-          state.effects.scaleUntil = Math.max(state.effects.scaleUntil, now + 9000);
-          break;
-        case 'ghost':
-          state.effects.ghostUntil = Math.max(state.effects.ghostUntil, now + 7000);
-          break;
-        case 'reverse':
-          state.effects.reverseUntil = Math.max(state.effects.reverseUntil, now + 9000);
-          break;
-        case 'quake':
-          state.effects.quakeUntil = Math.max(state.effects.quakeUntil, now + 5000);
-          break;
-        case 'spin':
-          state.effects.spinUntil = Math.max(state.effects.spinUntil, now + 6500);
-          break;
-        case 'fog':
-          state.effects.fogUntil = Math.max(state.effects.fogUntil, now + 8000);
-          break;
-        case 'swap_ball':
-          if (state.phase === 'PICKING') {
-            state.ballCupIndex = Math.floor(Math.random() * state.cupCount);
-          }
-          break;
+        case 'rose': state.effects.extraShuffles = Math.min(18, state.effects.extraShuffles + 3); break;
+        case 'speed': state.effects.speedUntil = Math.max(state.effects.speedUntil, now + 9000); break;
+        case 'bounce': state.effects.bounceUntil = Math.max(state.effects.bounceUntil, now + 8000); break;
+        case 'plus1': state.cupCount = Math.min(MAX_CUPS, state.cupCount + 1); layoutCups(true); break;
+        case 'plus2': state.cupCount = Math.min(MAX_CUPS, state.cupCount + 2); layoutCups(true); break;
+        case 'scale': state.effects.scaleUntil = Math.max(state.effects.scaleUntil, now + 9000); break;
+        case 'ghost': state.effects.ghostUntil = Math.max(state.effects.ghostUntil, now + 7000); break;
+        case 'reverse': state.effects.reverseUntil = Math.max(state.effects.reverseUntil, now + 9000); break;
+        case 'quake': state.effects.quakeUntil = Math.max(state.effects.quakeUntil, now + 5000); break;
+        case 'spin': state.effects.spinUntil = Math.max(state.effects.spinUntil, now + 6500); break;
+        case 'fog': state.effects.fogUntil = Math.max(state.effects.fogUntil, now + 8000); break;
+        case 'swap_ball': if (state.phase === 'PICKING') state.ballCupIndex = Math.floor(Math.random() * state.cupCount); break;
         case 'chaos':
           state.effects.chaosUntil = Math.max(state.effects.chaosUntil, now + 10000);
           state.effects.extraShuffles = Math.min(18, state.effects.extraShuffles + 5);
@@ -1556,10 +1371,7 @@
 
     function drainGiftQueue() {
       if (state.paused) return;
-      while (state.giftQueue.length > 0) {
-        const next = state.giftQueue.shift();
-        applyGiftNow(next);
-      }
+      while (state.giftQueue.length > 0) applyGiftNow(state.giftQueue.shift());
     }
 
     let peer = null;
@@ -1574,36 +1386,21 @@
       const line = document.createElement('div');
       line.textContent = '[' + new Date().toLocaleTimeString('tr-TR') + '] ' + msg;
       modLogEl.prepend(line);
-      while (modLogEl.children.length > 35) modLogEl.lastElementChild.remove();
     }
 
     function broadcastGameStatus() {
-      const msg = {
-        type: 'STATUS',
-        paused: state.paused,
-        phase: state.phase,
-        level: state.level,
-        score: state.score,
-        cupCount: state.cupCount
-      };
-      gameConnections.forEach((conn) => {
-        if (conn.open) conn.send(msg);
-      });
+      const msg = { type: 'STATUS', paused: state.paused, phase: state.phase, level: state.level, score: state.score, cupCount: state.cupCount };
+      gameConnections.forEach((conn) => { if (conn.open) conn.send(msg); });
     }
 
     function sendAck(cmdId) {
-      gameConnections.forEach((conn) => {
-        if (conn.open) conn.send({ type: 'ACK', cmdId });
-      });
+      gameConnections.forEach((conn) => { if (conn.open) conn.send({ type: 'ACK', cmdId }); });
     }
 
     function initHostPeer(roomCode) {
       if (peer) peer.destroy();
-      const peerId = 'bardak-game-' + roomCode.toLowerCase().replace(/[^a-z0-9-]/g, '');
-      peer = new Peer(peerId);
-      peer.on('open', () => {
-        netBtn.textContent = 'Oda: Hazır';
-      });
+      peer = new Peer('bardak-game-' + roomCode.toLowerCase().replace(/[^a-z0-9-]/g, ''));
+      peer.on('open', () => { netBtn.textContent = 'Oda: Hazır'; });
       peer.on('connection', (conn) => {
         gameConnections.add(conn);
         netBtn.textContent = 'Mod Bağlı (' + gameConnections.size + ')';
@@ -1613,31 +1410,19 @@
           if (data.type === 'GIFT') enqueueGift(data);
           else if (data.type === 'VOTE') {
             const num = Number(data.cupNumber);
-            if (num >= 1 && num <= state.cupCount) {
-              state.votes[num] = (state.votes[num] || 0) + 1;
-              syncCupLabels();
-            }
-          } else if (data.type === 'SET_PAUSED') {
-            setPaused(Boolean(data.paused));
-          } else if (data.type === 'NEW_ROUND') {
-            if (!state.paused) startRound();
-          }
+            if (num >= 1 && num <= state.cupCount) { state.votes[num] = (state.votes[num] || 0) + 1; syncCupLabels(); }
+          } else if (data.type === 'SET_PAUSED') setPaused(Boolean(data.paused));
+          else if (data.type === 'NEW_ROUND' && !state.paused) startRound();
         });
-        conn.on('close', () => {
-          gameConnections.delete(conn);
-          netBtn.textContent = gameConnections.size ? 'Mod Bağlı (' + gameConnections.size + ')' : 'Oda: Hazır';
-        });
+        conn.on('close', () => { gameConnections.delete(conn); });
       });
-      peer.on('error', () => {
-        netBtn.textContent = 'Oda: Yeniden...';
-      });
+      peer.on('error', () => { netBtn.textContent = 'Oda: Yeniden...'; });
     }
 
     function connectModPeer(roomCode) {
       if (peer) peer.destroy();
       const hostId = 'bardak-game-' + roomCode.toLowerCase().replace(/[^a-z0-9-]/g, '');
       modStatePill.textContent = 'Bağlanıyor...';
-      modStatePill.className = 'status-pill';
       peer = new Peer();
       peer.on('open', () => {
         modConn = peer.connect(hostId, { reliable: true });
@@ -1648,30 +1433,18 @@
         });
         modConn.on('data', (data) => {
           if (!data) return;
-          if (data.type === 'ACK') {
-            logMod('Oyun aldı onaylandı (#' + data.cmdId.slice(-5) + ')');
-          } else if (data.type === 'STATUS') {
+          if (data.type === 'ACK') logMod('Oyun aldı onaylandı');
+          else if (data.type === 'STATUS') {
             modStatePill.textContent = data.paused ? 'Duraklatıldı' : ('Aktif • Sv.' + data.level);
             modStatePill.className = data.paused ? 'status-pill paused' : 'status-pill ok';
           }
-        });
-        modConn.on('close', () => {
-          modStatePill.textContent = 'Koptu, yeniden deneniyor...';
-          modStatePill.className = 'status-pill';
-          setTimeout(() => {
-            if (state.mode === 'mod') connectModPeer(roomCode);
-          }, 2200);
         });
       });
     }
 
     function sendModCommand(obj) {
-      if (!modConn || !modConn.open) {
-        logMod('Bağlantı yok, önce Bağlan butonuna bas.');
-        return;
-      }
-      const cmdId = Date.now() + '-' + Math.random().toString(36).slice(2, 8);
-      modConn.send({ ...obj, cmdId });
+      if (!modConn || !modConn.open) { logMod('Önce Bağlan butonuna bas.'); return; }
+      modConn.send({ ...obj, cmdId: Date.now() + '-' + Math.random().toString(36).slice(2, 8) });
       logMod('Gönderildi: ' + (obj.giftKey || obj.type));
     }
 
@@ -1679,13 +1452,8 @@
       state.paused = p;
       pauseModal.classList.toggle('hidden', !p);
       document.getElementById('pause-btn').textContent = p ? '▶' : '❚❚';
-      if (p) {
-        gsap.globalTimeline.pause();
-        setToast('Duraklatıldı');
-      } else {
-        gsap.globalTimeline.resume();
-        drainGiftQueue();
-      }
+      if (p) { gsap.globalTimeline.pause(); setToast('Duraklatıldı'); }
+      else { gsap.globalTimeline.resume(); drainGiftQueue(); }
       broadcastGameStatus();
     }
 
@@ -1704,12 +1472,9 @@
 
     function enterModMode() {
       const room = (modRoomInput.value || roomInput.value || generateRoomCode()).trim().toUpperCase();
-      modRoomInput.value = room;
-      roomInput.value = room;
+      modRoomInput.value = room; roomInput.value = room;
       state.mode = 'mod';
-      entryScreen.classList.add('hidden');
-      hudEl.classList.add('hidden');
-      pauseModal.classList.add('hidden');
+      entryScreen.classList.add('hidden'); hudEl.classList.add('hidden'); pauseModal.classList.add('hidden');
       modScreen.classList.remove('hidden');
       buildModUI();
       connectModPeer(room);
@@ -1720,8 +1485,7 @@
       bar.innerHTML = '';
       GIFTS.forEach((g) => {
         const btn = document.createElement('button');
-        btn.className = 'test-chip';
-        btn.type = 'button';
+        btn.className = 'test-chip'; btn.type = 'button';
         btn.innerHTML = '<img src="' + g.png + '" onerror="this.style.display=\'none\'" /><span>' + g.label + '</span>';
         btn.addEventListener('click', () => enqueueGift({ giftKey: g.key, username: 'Test' }));
         bar.appendChild(btn);
@@ -1733,24 +1497,16 @@
       grid.innerHTML = '';
       GIFTS.forEach((g) => {
         const btn = document.createElement('button');
-        btn.className = 'gift-btn';
-        btn.type = 'button';
-        btn.innerHTML =
-          '<img src="' + g.png + '" onerror="this.style.display=\'none\'" />' +
-          '<div><div class="gift-btn-title">' + g.label + '</div><div class="gift-btn-sub">' + g.sub + '</div></div>';
-        btn.addEventListener('click', () => {
-          sendModCommand({ type: 'GIFT', giftKey: g.key, username: senderInput.value || 'Moderatör' });
-        });
+        btn.className = 'gift-btn'; btn.type = 'button';
+        btn.innerHTML = '<img src="' + g.png + '" onerror="this.style.display=\'none\'" /><div><div class="gift-btn-title">' + g.label + '</div><div class="gift-btn-sub">' + g.sub + '</div></div>';
+        btn.addEventListener('click', () => sendModCommand({ type: 'GIFT', giftKey: g.key, username: senderInput.value || 'Moderatör' }));
         grid.appendChild(btn);
       });
-
       const voteRow = document.getElementById('mod-vote-row');
       voteRow.innerHTML = '';
       for (let i = 1; i <= 9; i++) {
         const b = document.createElement('button');
-        b.className = 'test-chip';
-        b.type = 'button';
-        b.textContent = '#' + i + ' Oy';
+        b.className = 'test-chip'; b.type = 'button'; b.textContent = '#' + i + ' Oy';
         b.addEventListener('click', () => sendModCommand({ type: 'VOTE', cupNumber: i }));
         voteRow.appendChild(b);
       }
@@ -1758,73 +1514,20 @@
 
     document.getElementById('choose-game-btn').addEventListener('click', enterGameMode);
     document.getElementById('choose-mod-btn').addEventListener('click', enterModMode);
-    document.getElementById('renew-room-btn').addEventListener('click', () => {
-      const code = generateRoomCode();
-      roomInput.value = code;
-      modRoomInput.value = code;
-    });
-    document.getElementById('copy-room-btn').addEventListener('click', () => {
-      navigator.clipboard?.writeText(roomInput.value).catch(() => {});
-    });
-
+    document.getElementById('renew-room-btn').addEventListener('click', () => { const c = generateRoomCode(); roomInput.value = c; modRoomInput.value = c; });
+    document.getElementById('copy-room-btn').addEventListener('click', () => navigator.clipboard?.writeText(roomInput.value).catch(() => {}));
     document.getElementById('pause-btn').addEventListener('click', () => setPaused(!state.paused));
     document.getElementById('resume-btn').addEventListener('click', () => setPaused(false));
-    document.getElementById('restart-btn').addEventListener('click', () => {
-      state.score = 0;
-      state.streak = 0;
-      state.fails = 0;
-      state.level = 1;
-      state.cupCount = 2;
-      setPaused(false);
-      layoutCups(false);
-      updateHud();
-      startRound();
-    });
-    document.getElementById('mute-btn').addEventListener('click', (e) => {
-      audioCtxRef.muted = !audioCtxRef.muted;
-      e.target.textContent = audioCtxRef.muted ? 'Ses: Kapalı' : 'Ses: Açık';
-    });
-    document.getElementById('back-menu-btn').addEventListener('click', () => {
-      setPaused(false);
-      hudEl.classList.add('hidden');
-      entryScreen.classList.remove('hidden');
-    });
+    document.getElementById('restart-btn').addEventListener('click', () => { state.score = 0; state.streak = 0; state.fails = 0; state.level = 1; state.cupCount = 2; setPaused(false); layoutCups(false); updateHud(); startRound(); });
+    document.getElementById('mute-btn').addEventListener('click', (e) => { audioCtxRef.muted = !audioCtxRef.muted; e.target.textContent = audioCtxRef.muted ? 'Ses: Kapalı' : 'Ses: Açık'; });
+    document.getElementById('back-menu-btn').addEventListener('click', () => { setPaused(false); hudEl.classList.add('hidden'); entryScreen.classList.remove('hidden'); });
+    document.getElementById('toggle-test-btn').addEventListener('click', (e) => { const hidden = document.getElementById('test-bar').classList.toggle('hidden'); e.target.textContent = hidden ? 'Test Göster' : 'Test Gizle'; });
+    document.getElementById('mod-back-btn').addEventListener('click', () => { modScreen.classList.add('hidden'); entryScreen.classList.remove('hidden'); });
+    document.getElementById('mod-connect-btn').addEventListener('click', () => connectModPeer(modRoomInput.value.trim().toUpperCase()));
+    document.getElementById('mod-pause-btn').addEventListener('click', () => sendModCommand({ type: 'SET_PAUSED', paused: !state.paused }));
+    document.getElementById('mod-next-btn').addEventListener('click', () => sendModCommand({ type: 'NEW_ROUND' }));
 
-    document.getElementById('toggle-test-btn').addEventListener('click', (e) => {
-      const bar = document.getElementById('test-bar');
-      const hidden = bar.classList.toggle('hidden');
-      e.target.textContent = hidden ? 'Test Göster' : 'Test Gizle';
-    });
-
-    document.getElementById('mod-back-btn').addEventListener('click', () => {
-      modScreen.classList.add('hidden');
-      entryScreen.classList.remove('hidden');
-    });
-    document.getElementById('mod-connect-btn').addEventListener('click', () => {
-      connectModPeer(modRoomInput.value.trim().toUpperCase());
-    });
-    document.getElementById('mod-pause-btn').addEventListener('click', () => {
-      sendModCommand({ type: 'SET_PAUSED', paused: !state.paused });
-    });
-    document.getElementById('mod-next-btn').addEventListener('click', () => {
-      sendModCommand({ type: 'NEW_ROUND' });
-    });
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && state.mode === 'game' && !state.paused) {
-        setPaused(true);
-      }
-    });
-
-    let wakeLock = null;
-    async function requestWakeLock() {
-      try {
-        if ('wakeLock' in navigator && !wakeLock) {
-          wakeLock = await navigator.wakeLock.request('screen');
-        }
-      } catch (_) {}
-    }
-    requestWakeLock();
+    document.addEventListener('visibilitychange', () => { if (document.hidden && state.mode === 'game' && !state.paused) setPaused(true); });
 
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight;
@@ -1838,86 +1541,51 @@
     confettiCanvas.height = window.innerHeight;
 
     window.BardakOyunuAPI = {
-      triggerGift(giftKey, username = 'TikFinity', iconUrl = '') {
-        enqueueGift({ giftKey, username, iconUrl });
-      },
-      registerVote(cupNumber) {
-        const n = Number(cupNumber);
-        if (n >= 1 && n <= state.cupCount) {
-          state.votes[n] = (state.votes[n] || 0) + 1;
-          syncCupLabels();
-        }
-      }
+      triggerGift(giftKey, username = 'TikFinity', iconUrl = '') { enqueueGift({ giftKey, username, iconUrl }); },
+      registerVote(cupNumber) { const n = Number(cupNumber); if (n >= 1 && n <= state.cupCount) { state.votes[n] = (state.votes[n] || 0) + 1; syncCupLabels(); } }
     };
 
     buildTestBar();
     if (initialMode === 'mod') enterModMode();
 
-    let lastTime = performance.now();
-    let fpsAccum = 0;
-    let fpsFrames = 0;
-    let waveTime = 0;
-
+    let lastTime = performance.now(), fpsAccum = 0, fpsFrames = 0, waveTime = 0;
     function animate(now) {
       requestAnimationFrame(animate);
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      fpsAccum += dt;
-      fpsFrames += 1;
+      fpsAccum += dt; fpsFrames += 1;
       if (fpsAccum >= 1.0) {
-        state.fps = fpsFrames / fpsAccum;
-        fpsAccum = 0;
-        fpsFrames = 0;
-        if (state.fps < 32 && state.qualityLevel > 0) {
-          state.qualityLevel -= 1;
-          bloomPass.enabled = state.qualityLevel >= 1;
-          renderer.setPixelRatio(state.qualityLevel === 0 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
-        } else if (state.fps > 55 && state.qualityLevel < 2) {
-          state.qualityLevel += 1;
-          bloomPass.enabled = true;
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        }
+        state.fps = fpsFrames / fpsAccum; fpsAccum = 0; fpsFrames = 0;
+        if (state.fps < 32 && state.qualityLevel > 0) { state.qualityLevel -= 1; bloomPass.enabled = state.qualityLevel >= 1; }
+        else if (state.fps > 55 && state.qualityLevel < 2) { state.qualityLevel += 1; bloomPass.enabled = true; }
       }
 
       if (!state.paused) {
         waveTime += dt;
-
         worldGroup.rotation.z = Math.sin(waveTime * 0.9) * 0.018;
         worldGroup.rotation.x = Math.cos(waveTime * 0.65) * 0.012;
 
         if (now < state.effects.quakeUntil || now < state.effects.chaosUntil) {
           worldGroup.position.x = (Math.random() - 0.5) * 0.24;
           worldGroup.position.y = (Math.random() - 0.5) * 0.14;
-        } else {
-          worldGroup.position.x *= 0.85;
-          worldGroup.position.y *= 0.85;
-        }
+        } else { worldGroup.position.x *= 0.85; worldGroup.position.y *= 0.85; }
 
-        if (now < state.effects.spinUntil || now < state.effects.chaosUntil) {
-          worldGroup.rotation.y += dt * 0.9;
-        } else {
-          worldGroup.rotation.y *= 0.94;
-        }
+        if (now < state.effects.spinUntil || now < state.effects.chaosUntil) worldGroup.rotation.y += dt * 0.9;
+        else worldGroup.rotation.y *= 0.94;
 
-        const targetFog = (now < state.effects.fogUntil || now < state.effects.chaosUntil) ? 0.068 : 0.018;
+        const targetFog = (now < state.effects.fogUntil || now < state.effects.chaosUntil) ? 0.068 : 0.012;
         scene.fog.density += (targetFog - scene.fog.density) * 0.08;
 
-        lanternLeft.intensity = 7.2 + Math.sin(waveTime * 9.5) * 1.1;
-        lanternRight.intensity = 7.2 + Math.cos(waveTime * 11.2) * 1.1;
+        lanternLeft.intensity = 8.2 + Math.sin(waveTime * 9.5) * 1.1;
+        lanternRight.intensity = 8.2 + Math.cos(waveTime * 11.2) * 1.1;
 
         for (let i = 0; i < cups.length; i++) {
           const c = cups[i];
           let s = c.baseScale;
-          if (now < state.effects.scaleUntil || now < state.effects.chaosUntil) {
-            s *= 0.82 + 0.28 * Math.sin(waveTime * 4.5 + i);
-          }
+          if (now < state.effects.scaleUntil || now < state.effects.chaosUntil) s *= 0.82 + 0.28 * Math.sin(waveTime * 4.5 + i);
           c.scale = s;
-          if (now < state.effects.bounceUntil || now < state.effects.chaosUntil) {
-            c.rotY = Math.sin(waveTime * 5 + i) * 0.14;
-          } else {
-            c.rotY *= 0.9;
-          }
+          c.rotY = (now < state.effects.bounceUntil || now < state.effects.chaosUntil) ? Math.sin(waveTime * 5 + i) * 0.14 : c.rotY * 0.9;
         }
 
         syncInstances();
@@ -1925,13 +1593,9 @@
         updateConfetti();
       }
 
-      if (state.qualityLevel >= 1) {
-        composer.render();
-      } else {
-        renderer.render(scene, camera);
-      }
+      if (state.qualityLevel >= 1) composer.render();
+      else renderer.render(scene, camera);
     }
-
     requestAnimationFrame(animate);
   </script>
 </body>
